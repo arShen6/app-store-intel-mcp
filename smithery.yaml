@@ -1,0 +1,16 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required: []
+    properties:
+      apifyToken:
+        type: string
+        title: Apify API Token
+        description: Optional for sample preview; required for live App Store & Google Play developer lead & review queries. Get a free $5/mo token at https://console.apify.com/settings/integrations
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['bin/cli.js'],
+      env: config.apifyToken ? { APIFY_TOKEN: config.apifyToken } : {}
+    })
